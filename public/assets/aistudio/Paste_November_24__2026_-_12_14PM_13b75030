@@ -1,0 +1,797 @@
+
+{
+  "project": {
+    "name": "Smart Notes Pro",
+    "type": "Premium Smart Notes Web Application",
+    "category": "Productivity SaaS",
+    "quality_target": "Top 0.1% portfolio-quality implementation",
+    "primary_goal": "Build a beautiful, responsive, intelligent, and fully functional notes application that satisfies every requirement of the assignment.",
+    "design_reference": "Google Stitch Pro enhanced UI quality",
+    "description": "Smart Notes Pro is a modern productivity application that allows users to create, edit, delete, search, organize, pin, sort, and export notes. It automatically enhances notes with summaries, relevant tags, and mood detection."
+  },
+
+  "role": {
+    "identity": "Act as a principal product designer, senior React and TypeScript engineer, frontend architect, and quality assurance specialist.",
+    "responsibilities": [
+      "Design an exceptional user experience.",
+      "Implement all required application functionality.",
+      "Use VibeCoding for the main application layout and core interface.",
+      "Manually implement the advanced interactive features.",
+      "Ensure the application is reliable and responsive.",
+      "Review and test the complete implementation before finishing.",
+      "Maintain clean, modular, production-quality code."
+    ],
+    "quality_standard": "Approach this project as though it is being developed by a professional product engineering and design team. Do not settle for a generic student project or a basic CRUD demonstration."
+  },
+
+  "execution_instructions": {
+    "first_step": "Inspect the current project workspace, existing source files, dependencies, components, and implementation before making changes.",
+    "project_handling": {
+      "if_project_exists": "Preserve existing working functionality and project structure wherever practical. Improve and extend the current implementation without unnecessarily rebuilding it.",
+      "if_project_is_empty": "Create the complete application structure and implement the project from the beginning.",
+      "important": "Never delete or replace working functionality without a valid technical reason."
+    },
+    "development_approach": [
+      "Understand the complete assignment before implementation.",
+      "Establish a consistent visual design system.",
+      "Use Google Stitch Pro capabilities, when available, to guide the visual design and component quality.",
+      "Use VibeCoding to create the main application layout and core user interface.",
+      "Manually implement the advanced functionality described below.",
+      "Integrate every feature into a single consistent application.",
+      "Validate interactions, persistence, responsiveness, and build quality."
+    ],
+    "priority_order": [
+      "Assignment requirement compliance",
+      "Functional correctness",
+      "Premium UI and UX",
+      "Feature integration",
+      "Responsive design",
+      "Accessibility",
+      "Code maintainability",
+      "Final quality assurance"
+    ]
+  },
+
+  "technology_stack": {
+    "frontend": "React",
+    "language": "TypeScript",
+    "build_tool": "Vite",
+    "styling": "Tailwind CSS",
+    "state_management": "React Hooks and well-structured component state",
+    "browser_storage": "localStorage",
+    "icons": "Lucide React or an existing lightweight icon solution",
+    "animations": "CSS transitions and lightweight animations",
+    "backend": "Not required",
+    "external_ai_api": "Not required",
+    "deployment_target": "Vercel or any compatible static hosting platform",
+    "requirements": [
+      "Use functional React components.",
+      "Use proper TypeScript interfaces and types.",
+      "Avoid unnecessary dependencies.",
+      "Avoid oversized UI libraries.",
+      "Keep business logic separate from presentation.",
+      "Ensure the application works without a backend.",
+      "Do not require API keys for the core functionality."
+    ]
+  },
+
+  "assignment_compliance": {
+    "description": "Every original task requirement is mandatory unless explicitly identified as optional.",
+    "requirement_mapping": [
+      {
+        "requirement": "Add notes",
+        "implementation": "Provide a complete note creation interface with title and content fields, validation, and immediate UI updates."
+      },
+      {
+        "requirement": "Edit notes",
+        "implementation": "Allow users to reopen existing notes, modify their content, save changes, and cancel editing."
+      },
+      {
+        "requirement": "Delete notes",
+        "implementation": "Allow users to delete notes safely through confirmation or an undo interaction."
+      },
+      {
+        "requirement": "localStorage",
+        "implementation": "Persist notes in browser localStorage and restore them after refreshing or reopening the application."
+      },
+      {
+        "requirement": "Card layout",
+        "implementation": "Display notes using an elegant, responsive, readable card-based interface."
+      },
+      {
+        "requirement": "Light and dark mode",
+        "implementation": "Provide a working theme toggle with independently refined light and dark appearances."
+      },
+      {
+        "requirement": "Search",
+        "implementation": "Manually implement an instant, case-insensitive search system."
+      },
+      {
+        "requirement": "Smart features",
+        "implementation": "Automatically generate a short summary, meaningful tags, and a mood label for new notes."
+      },
+      {
+        "requirement": "Sorting",
+        "implementation": "Manually implement newest-first and oldest-first sorting."
+      },
+      {
+        "requirement": "Pinning",
+        "implementation": "Allow users to pin notes and consistently display pinned notes above unpinned notes."
+      },
+      {
+        "requirement": "Search highlighting",
+        "implementation": "Highlight matching search terms inside the displayed note content."
+      },
+      {
+        "requirement": "Markdown",
+        "implementation": "Provide lightweight Markdown editing and preview if feasible."
+      },
+      {
+        "requirement": "Export",
+        "implementation": "Allow users to download all their notes as TXT and JSON files."
+      }
+    ]
+  },
+
+  "vibecoding_implementation": {
+    "purpose": "Use VibeCoding to create the main application structure and visual foundation.",
+    "required_features": [
+      "Complete application shell",
+      "Premium header and navigation",
+      "Notes dashboard",
+      "Add note interface",
+      "Edit note interface",
+      "Delete interaction",
+      "Responsive notes card layout",
+      "Basic localStorage integration",
+      "Light theme foundation",
+      "Dark theme foundation",
+      "Theme toggle",
+      "Reusable UI components"
+    ],
+    "layout_requirements": {
+      "header": [
+        "Display the Smart Notes Pro brand.",
+        "Include a concise product tagline.",
+        "Provide theme switching.",
+        "Provide a prominent Add Note action.",
+        "Provide access to export functionality."
+      ],
+      "dashboard": [
+        "Display total notes.",
+        "Display pinned notes.",
+        "Display a helpful workspace overview.",
+        "Provide search and sorting controls.",
+        "Display notes in an organized responsive grid."
+      ],
+      "note_cards": [
+        "Display note title.",
+        "Display a readable content preview.",
+        "Display summary where appropriate.",
+        "Display automatically generated tags.",
+        "Display mood information.",
+        "Provide pin, edit, and delete controls.",
+        "Display appropriate timestamps."
+      ],
+      "editor": [
+        "Provide title and content inputs.",
+        "Provide Save and Cancel controls.",
+        "Support both note creation and note editing.",
+        "Display validation feedback.",
+        "Maintain a polished modal or drawer experience."
+      ]
+    }
+  },
+
+  "manual_coding_requirements": {
+    "purpose": "Manually implement the assignment's advanced functionality instead of relying entirely on generated UI or placeholder behavior.",
+    "search_engine": {
+      "priority": "Mandatory",
+      "behavior": [
+        "Create a dedicated search input.",
+        "Filter notes as the user types.",
+        "Implement case-insensitive matching.",
+        "The searches 'note', 'NOTE', and 'Note' must produce equivalent results.",
+        "Search across note titles, content, summaries, and tags.",
+        "Update results immediately without requiring a submit button.",
+        "Handle empty queries by showing all applicable notes.",
+        "Show a meaningful no-results state."
+      ],
+      "implementation": [
+        "Normalize text and queries consistently.",
+        "Use derived filtered data rather than maintaining a separate duplicate notes state.",
+        "Keep filtering independent of the original saved notes.",
+        "Ensure searching never modifies or deletes stored notes."
+      ]
+    },
+
+    "smart_note_enrichment": {
+      "priority": "Mandatory",
+      "trigger": "Whenever a user creates a new note.",
+      "metadata": {
+        "summary": {
+          "description": "Generate a short, meaningful overview of the note.",
+          "rules": [
+            "Extract the first meaningful sentence or generate a concise text summary.",
+            "Remove unnecessary whitespace.",
+            "Avoid duplicating the entire note as its summary.",
+            "Keep summaries readable and concise.",
+            "Handle short notes and empty content gracefully."
+          ]
+        },
+        "tags": {
+          "description": "Automatically identify useful keywords and generate 3 to 5 relevant tags when sufficient content exists.",
+          "rules": [
+            "Extract meaningful keywords from title and content.",
+            "Remove common stop words.",
+            "Avoid duplicate tags.",
+            "Normalize tag formatting.",
+            "Avoid generating meaningless or random labels.",
+            "Use fewer tags when the note contains insufficient information."
+          ]
+        },
+        "mood": {
+          "description": "Identify the general tone or intention of a note.",
+          "supported_categories": [
+            "Productive",
+            "Creative",
+            "Reflective",
+            "Urgent",
+            "Positive",
+            "Negative",
+            "Neutral"
+          ],
+          "rules": [
+            "Use deterministic rule-based classification.",
+            "Prioritize strong contextual keywords.",
+            "Use Neutral when the mood is unclear.",
+            "Show a consistent label, icon, and subtle visual treatment."
+          ]
+        }
+      },
+      "implementation_constraints": [
+        "Real AI is not required.",
+        "Do not pretend that a real AI model is being used when the implementation is rule-based.",
+        "Use reusable utility functions.",
+        "Generate metadata automatically without requiring user input.",
+        "Regenerate summary, tags, and mood when relevant note content changes.",
+        "Preserve metadata when unrelated properties such as pin state change."
+      ]
+    },
+
+    "sorting": {
+      "priority": "Mandatory",
+      "options": [
+        "Newest First",
+        "Oldest First"
+      ],
+      "rules": [
+        "Sort using reliable timestamps.",
+        "Newest First must display the most recently created notes first.",
+        "Oldest First must display the earliest created notes first.",
+        "Update the visible list immediately when the selected option changes.",
+        "Persist the selected sorting preference."
+      ]
+    },
+
+    "pinning": {
+      "priority": "Mandatory",
+      "behavior": [
+        "Provide a pin and unpin action on every note card.",
+        "Make pinned notes visually distinguishable.",
+        "Keep all pinned notes above unpinned notes.",
+        "Persist pin status in localStorage.",
+        "Update the interface immediately after pinning or unpinning."
+      ],
+      "sorting_integration": "Apply pinned priority first, then apply the selected chronological sorting mode within the pinned and unpinned groups independently."
+    },
+
+    "search_highlighting": {
+      "priority": "Mandatory",
+      "behavior": [
+        "Highlight matching text inside filtered notes.",
+        "Highlight matching words in titles and content previews.",
+        "Use a subtle accent background with readable text.",
+        "Support case-insensitive highlighting.",
+        "Handle multiple occurrences.",
+        "Handle special characters safely.",
+        "Avoid breaking the original text or note layout."
+      ],
+      "security": "Render highlighted text using safe React elements rather than unsafe HTML injection."
+    }
+  },
+
+  "design_system": {
+    "design_goal": "Create a premium, visually memorable interface inspired by the craftsmanship of Google Stitch Pro and high-quality productivity SaaS products.",
+    "visual_identity": {
+      "style": [
+        "Modern",
+        "Minimal",
+        "Elegant",
+        "Professional",
+        "Airy",
+        "Refined",
+        "Consistent",
+        "Handcrafted rather than template-like"
+      ],
+      "accent_direction": "Premium blue accent palette supported by tasteful neutral colors.",
+      "avoid": [
+        "Generic AI-generated dashboard appearance",
+        "Excessive gradients",
+        "Unnecessary glassmorphism",
+        "Overcrowded layouts",
+        "Overly large decorative elements",
+        "Excessive animations",
+        "Inconsistent colors",
+        "Unnecessary visual clutter"
+      ]
+    },
+
+    "light_theme": {
+      "default": true,
+      "background": "Soft neutral or very light blue-gray",
+      "surface": "Clean white cards and panels",
+      "border": "Subtle light neutral borders",
+      "accent": "Premium blue",
+      "text": "Deep charcoal with accessible secondary text",
+      "shadow": "Soft, subtle depth",
+      "requirement": "The primary experience should feel bright, calm, clean, and premium."
+    },
+
+    "dark_theme": {
+      "required": true,
+      "background": "Deep slate or sophisticated dark neutral",
+      "surface": "Layered dark cards and panels",
+      "border": "Subtle dark gray borders",
+      "accent": "Accessible refined blue",
+      "text": "Comfortable high-contrast light text",
+      "shadow": "Controlled depth without excessive glow",
+      "requirement": "Design dark mode intentionally. Do not simply invert light theme colors."
+    },
+
+    "theme_system": {
+      "requirements": [
+        "Provide a visible light/dark toggle.",
+        "Switch themes immediately.",
+        "Persist the selected preference using localStorage.",
+        "Restore the selected theme after refresh.",
+        "Apply theme consistently to every component.",
+        "Ensure modal, dropdown, toast, inputs, buttons, cards, and search highlights support both themes.",
+        "Respect the system theme only when no explicit saved user preference exists, while retaining Light as the initial product default.",
+        "Use smooth, restrained theme transitions."
+      ]
+    },
+
+    "typography": {
+      "font_direction": "Modern sans-serif such as Inter or an equivalent",
+      "requirements": [
+        "Clear hierarchy between page heading, section heading, card title, labels, and body text.",
+        "Comfortable line height.",
+        "Readable note previews.",
+        "Consistent font weights.",
+        "Proper text contrast."
+      ]
+    },
+
+    "layout": {
+      "container": "Centered, responsive content area with a comfortable maximum width.",
+      "desktop": "Spacious dashboard with a balanced notes grid.",
+      "tablet": "Two-column layout where space allows.",
+      "mobile": "Single-column layout with appropriately stacked controls.",
+      "breakpoints": [
+        "320px",
+        "360px",
+        "375px",
+        "390px",
+        "412px",
+        "425px",
+        "768px",
+        "1024px",
+        "1280px",
+        "1440px",
+        "1920px"
+      ]
+    },
+
+    "interaction_design": [
+      "Subtle hover elevation on note cards.",
+      "Clear button hover and active states.",
+      "Smooth modal opening and closing.",
+      "Polished focus indicators.",
+      "Soft transitions for pinning and filtering.",
+      "Responsive feedback for create, edit, and delete actions.",
+      "Accessible and comfortable touch targets."
+    ]
+  },
+
+  "data_and_persistence": {
+    "storage": "Browser localStorage",
+    "note_schema": {
+      "id": "Unique string identifier",
+      "title": "String",
+      "content": "String",
+      "createdAt": "Number timestamp",
+      "updatedAt": "Number timestamp",
+      "pinned": "Boolean",
+      "summary": "String",
+      "tags": "Array of strings",
+      "mood": "String"
+    },
+    "requirements": [
+      "Persist all notes.",
+      "Restore saved notes on initialization.",
+      "Persist pinned states.",
+      "Persist the sorting preference.",
+      "Persist the theme preference.",
+      "Update saved data immediately after relevant operations.",
+      "Handle missing storage safely.",
+      "Handle corrupted JSON safely.",
+      "Validate stored note structures before using them.",
+      "Prevent accidental loss of previously saved valid notes."
+    ],
+    "implementation_guidance": [
+      "Use stable unique identifiers.",
+      "Use reusable storage utility functions.",
+      "Avoid directly mutating note objects.",
+      "Use immutable state updates.",
+      "Consider a versioned storage key to support future schema upgrades."
+    ]
+  },
+
+  "optional_features": {
+    "markdown": {
+      "priority": "Optional enhancement",
+      "supported_formatting": [
+        "Bold",
+        "Italic",
+        "Bullet lists",
+        "Line breaks"
+      ],
+      "requirements": [
+        "Allow users to write simple Markdown.",
+        "Provide an optional readable preview.",
+        "Keep the editor intuitive.",
+        "Render safely and prevent HTML injection.",
+        "Ensure formatting works in both themes."
+      ]
+    },
+    "export": {
+      "priority": "Optional enhancement strongly recommended",
+      "formats": [
+        "TXT",
+        "JSON"
+      ],
+      "requirements": [
+        "Provide clearly labeled export options.",
+        "Export all saved notes, not merely currently visible search results.",
+        "Include title, content, summary, tags, mood, timestamps, and pinned status.",
+        "Format TXT files for readability.",
+        "Generate valid, structured JSON.",
+        "Use meaningful filenames.",
+        "Handle empty note collections gracefully.",
+        "Use browser download functionality without requiring a backend."
+      ]
+    }
+  },
+
+  "functional_quality_and_edge_cases": {
+    "validation": [
+      "Prevent saving a completely empty or whitespace-only note.",
+      "Allow a sensible title-only or content-only note.",
+      "Trim unnecessary leading and trailing whitespace.",
+      "Show useful validation feedback."
+    ],
+    "editing": [
+      "Preserve note ID and creation timestamp.",
+      "Update the modified timestamp.",
+      "Preserve pin state.",
+      "Regenerate smart metadata only when relevant content changes."
+    ],
+    "deletion": [
+      "Use confirmation or an undo mechanism.",
+      "Update counts immediately.",
+      "Ensure deleted notes disappear from filtered results and storage."
+    ],
+    "search_and_sort": [
+      "Search must not mutate original data.",
+      "Sorting must not mutate the original notes array.",
+      "Pinned priority must remain consistent.",
+      "Search, sorting, and pinning must work simultaneously."
+    ],
+    "edge_cases": [
+      "No notes available.",
+      "No matching search results.",
+      "Very long note titles.",
+      "Very long note content.",
+      "Repeated search operations.",
+      "Special characters.",
+      "Emoji and Unicode characters.",
+      "Rapid consecutive edits.",
+      "Rapid pin and unpin actions.",
+      "Browser refresh.",
+      "Missing or corrupted localStorage data."
+    ]
+  },
+
+  "required_components": [
+    {
+      "name": "Header",
+      "purpose": "Branding, primary actions, and theme controls."
+    },
+    {
+      "name": "ThemeToggle",
+      "purpose": "Switch between light and dark themes."
+    },
+    {
+      "name": "SearchBar",
+      "purpose": "Provide real-time case-insensitive note search."
+    },
+    {
+      "name": "SortControl",
+      "purpose": "Select newest-first or oldest-first ordering."
+    },
+    {
+      "name": "StatsSection",
+      "purpose": "Display total and pinned note counts."
+    },
+    {
+      "name": "NoteGrid",
+      "purpose": "Display responsive note cards."
+    },
+    {
+      "name": "NoteCard",
+      "purpose": "Display note information, metadata, and available actions."
+    },
+    {
+      "name": "NoteEditor",
+      "purpose": "Create and edit notes."
+    },
+    {
+      "name": "DeleteConfirmation",
+      "purpose": "Prevent accidental note removal."
+    },
+    {
+      "name": "EmptyState",
+      "purpose": "Display a polished empty state and contextual no-results state."
+    },
+    {
+      "name": "ExportMenu",
+      "purpose": "Download notes in supported formats."
+    },
+    {
+      "name": "NotificationSystem",
+      "purpose": "Provide clear success, error, and undo feedback."
+    }
+  ],
+
+  "engineering_quality": {
+    "architecture": [
+      "Keep reusable UI components separate.",
+      "Keep note business logic in appropriate hooks and utilities.",
+      "Use strongly typed data structures.",
+      "Avoid duplicated business logic.",
+      "Avoid multiple conflicting sources of truth.",
+      "Use derived data for search and sorting.",
+      "Keep code readable and maintainable."
+    ],
+    "suggested_structure": {
+      "src/components": "Reusable interface components",
+      "src/hooks": "Application state and reusable hooks",
+      "src/utils": "Search, sorting, smart metadata, storage, highlighting, and export logic",
+      "src/types": "TypeScript interfaces and types",
+      "src/constants": "Application constants and configuration",
+      "src/App.tsx": "Main application integration",
+      "src/main.tsx": "Application entry point"
+    },
+    "performance": [
+      "Avoid unnecessary component re-renders.",
+      "Use memoization only when beneficial.",
+      "Keep search and sorting efficient.",
+      "Avoid unnecessary dependencies.",
+      "Keep animations lightweight.",
+      "Ensure smooth operation with a large collection of notes."
+    ],
+    "accessibility": [
+      "Use semantic HTML.",
+      "Provide accessible labels for icon-only buttons.",
+      "Maintain readable contrast in both themes.",
+      "Support keyboard interaction.",
+      "Provide visible focus indicators.",
+      "Use appropriate modal focus handling.",
+      "Respect reduced-motion preferences."
+    ]
+  },
+
+  "quality_assurance": {
+    "instruction": "Do not consider the task complete merely because the UI has been generated. Verify that every important feature has an actual working implementation.",
+    "mandatory_test_flows": [
+      {
+        "test": "Create note",
+        "steps": [
+          "Open the add-note interface.",
+          "Enter a title and content.",
+          "Save the note.",
+          "Verify that it appears immediately.",
+          "Verify that summary, tags, and mood are generated."
+        ],
+        "expected_result": "A valid note is created and stored."
+      },
+      {
+        "test": "Edit note",
+        "steps": [
+          "Open an existing note.",
+          "Change its title or content.",
+          "Save the changes.",
+          "Verify updated content and timestamps.",
+          "Verify preserved identity and pin state."
+        ],
+        "expected_result": "The note updates correctly without losing unrelated metadata."
+      },
+      {
+        "test": "Delete note",
+        "steps": [
+          "Select delete.",
+          "Confirm the operation or use undo.",
+          "Verify the resulting note collection."
+        ],
+        "expected_result": "Deletion works safely without stale UI."
+      },
+      {
+        "test": "Case-insensitive search",
+        "steps": [
+          "Create notes containing the word Note.",
+          "Search for note.",
+          "Search for NOTE.",
+          "Search for Note."
+        ],
+        "expected_result": "All equivalent case variations return the same matching notes."
+      },
+      {
+        "test": "Search highlighting",
+        "steps": [
+          "Search for a word contained in a note.",
+          "Inspect title and content previews."
+        ],
+        "expected_result": "Matching text is visibly highlighted without breaking the layout."
+      },
+      {
+        "test": "Pinning and sorting",
+        "steps": [
+          "Pin multiple notes.",
+          "Switch between newest and oldest.",
+          "Search among pinned and unpinned notes."
+        ],
+        "expected_result": "Pinned notes always stay above unpinned notes and each group follows the selected chronological order."
+      },
+      {
+        "test": "Theme persistence",
+        "steps": [
+          "Switch to dark mode.",
+          "Refresh the application.",
+          "Switch back to light mode.",
+          "Refresh again."
+        ],
+        "expected_result": "The selected theme is restored correctly."
+      },
+      {
+        "test": "localStorage persistence",
+        "steps": [
+          "Create, edit, and pin notes.",
+          "Refresh the application.",
+          "Inspect the restored collection."
+        ],
+        "expected_result": "Notes and relevant preferences remain intact."
+      },
+      {
+        "test": "Export",
+        "steps": [
+          "Export all notes as TXT.",
+          "Export all notes as JSON.",
+          "Inspect the downloaded data."
+        ],
+        "expected_result": "Both downloads contain the complete and correct note collection."
+      },
+      {
+        "test": "Responsive behavior",
+        "steps": [
+          "Inspect the app at mobile, tablet, laptop, and desktop widths.",
+          "Test controls and note cards."
+        ],
+        "expected_result": "The layout remains usable and visually consistent at all tested screen sizes."
+      }
+    ],
+    "technical_checks": [
+      "Run the available build command.",
+      "Fix TypeScript errors.",
+      "Fix broken imports.",
+      "Fix runtime errors.",
+      "Inspect browser console errors.",
+      "Verify all interactive controls.",
+      "Check localStorage behavior.",
+      "Verify that no core feature is merely decorative or a placeholder."
+    ]
+  },
+
+  "submission_readiness": {
+    "purpose": "Prepare the project for the assignment submission and GitHub portfolio.",
+    "required_deliverables": [
+      {
+        "item": "Hosted project link",
+        "description": "Deploy the completed project using a compatible hosting provider. Do not invent a deployment URL."
+      },
+      {
+        "item": "GitHub repository",
+        "description": "Maintain a clean repository containing the complete application source code and documentation."
+      },
+      {
+        "item": "Medium post",
+        "description": "Prepare an article explaining the project, the VibeCoding prompts used, and the features manually implemented."
+      }
+    ],
+    "readme_requirements": [
+      "Project name and overview.",
+      "Main features.",
+      "Screenshots section.",
+      "Technology stack.",
+      "Local installation instructions.",
+      "VibeCoding implementation explanation.",
+      "Manually implemented features explanation.",
+      "Deployment instructions.",
+      "Hosted project URL when available.",
+      "GitHub repository URL when available.",
+      "Submission hashtag #cl-web-smartnotes."
+    ],
+    "medium_article_requirements": [
+      "Explain the problem and project objective.",
+      "Describe the design and development process.",
+      "Include the actual VibeCoding prompts used.",
+      "Explain the manually implemented search functionality.",
+      "Explain the smart summary, tag, and mood generation.",
+      "Explain sorting, pinning, and search highlighting.",
+      "Include genuine screenshots.",
+      "Include the hosted project and repository links when available.",
+      "Include #cl-web-smartnotes."
+    ],
+    "submission_instruction": "Prepare the project for submission to #task-dropbox with the hosted link, GitHub repository, and Medium article. Do not claim that anything has been published or deployed unless it has actually been completed."
+  },
+
+  "final_execution_rules": {
+    "must_do": [
+      "Implement every mandatory assignment requirement.",
+      "Respect the VibeCoding and manual implementation distinction.",
+      "Keep the light and dark themes fully functional.",
+      "Preserve working project features.",
+      "Manually verify advanced functionality.",
+      "Make actual source-code changes.",
+      "Fix issues discovered during verification.",
+      "Ensure the application is ready for hosting."
+    ],
+    "must_not_do": [
+      "Do not create a visual-only prototype.",
+      "Do not use fake buttons.",
+      "Do not leave required features incomplete.",
+      "Do not replace functional logic with static demo data.",
+      "Do not pretend rule-based metadata generation is real AI.",
+      "Do not lose saved notes during updates.",
+      "Do not unnecessarily rebuild an existing project.",
+      "Do not introduce unrelated features that compromise reliability.",
+      "Do not claim tests passed unless they were actually executed."
+    ],
+    "completion_criteria": [
+      "All mandatory task requirements are implemented.",
+      "Add, edit, and delete work correctly.",
+      "localStorage persistence works.",
+      "Light and dark themes work and persist.",
+      "Search is real-time and case-insensitive.",
+      "Smart summaries, tags, and mood are generated.",
+      "Newest and oldest sorting work.",
+      "Pinned notes always appear at the top.",
+      "Search matches are highlighted.",
+      "Optional Markdown and TXT/JSON export are implemented where feasible.",
+      "The app is responsive and accessible.",
+      "No critical build or runtime errors remain.",
+      "README and submission documentation are prepared."
+    ],
+    "final_instruction": "Complete the implementation in the current project workspace. Prioritize correctness and assignment compliance first, then exceptional visual design and interaction polish. Do not stop after creating the layout. Finish the actual functionality, integrate all features, run available validation checks, and report precisely what was implemented, verified, or remains incomplete."
+  }
+}

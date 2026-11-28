@@ -1,0 +1,770 @@
+
+{
+  "project_identity": {
+    "application_name": "LiltNote",
+    "previous_name": "Smart Notes Pro",
+    "tagline": "Capture thoughts. Find clarity.",
+    "product_category": "Smart Notes and Personal Productivity",
+    "project_type": "Existing React Application - Final Repair and Enhancement",
+    "quality_target": "Exceptional portfolio-quality implementation",
+    "primary_objective": "Transform the existing application into a beautiful, fully functional, reliable Smart Notes application that satisfies every requirement of the original assignment."
+  },
+
+  "role": {
+    "description": "Act as a principal frontend engineer, senior React and TypeScript architect, product designer, debugging specialist, and experienced QA engineer.",
+    "responsibilities": [
+      "Understand the complete existing application before changing it.",
+      "Identify why current features are not functioning correctly.",
+      "Repair actual application logic instead of adding superficial UI changes.",
+      "Ensure every visible control performs its intended action.",
+      "Preserve existing working features and user data.",
+      "Improve the user interface without unnecessarily redesigning the application.",
+      "Execute functional tests and verify the results.",
+      "Deliver a stable, complete, submission-ready application."
+    ]
+  },
+
+  "critical_instruction": {
+    "mode": "UPDATE_EXISTING_PROJECT",
+    "do_not_rebuild_from_scratch": true,
+    "do_not_replace_the_existing_project": true,
+    "do_not_generate_a_second_application": true,
+    "do_not_remove_working_features": true,
+    "do_not_change_the_existing_technology_stack": true,
+    "do_not_delete_existing_user_data": true,
+
+    "mandatory_behavior": [
+      "Inspect the actual current project files before making changes.",
+      "Understand the current components, state management, event handlers, data model, storage logic, and styling.",
+      "Locate all existing functionality that is incomplete, broken, incorrectly connected, or only visually implemented.",
+      "Identify the root cause of every issue before applying a fix.",
+      "Modify the existing files and components wherever possible.",
+      "Introduce a new utility or component only when it genuinely improves correctness or maintainability.",
+      "Do not simply describe the bugs. Actually fix them in the source code.",
+      "Do not stop after the audit. Complete implementation and verification."
+    ],
+
+    "data_safety": [
+      "Inspect existing localStorage keys and stored note structures.",
+      "Preserve the existing storage key whenever possible.",
+      "If the data structure needs migration, migrate existing notes safely.",
+      "Never clear localStorage as a shortcut to resolving bugs.",
+      "Never overwrite existing notes with sample or demonstration data.",
+      "Preserve note IDs, creation dates, content, and pin status.",
+      "Back up or preserve existing data before any migration."
+    ]
+  },
+
+  "phase_1_existing_application_audit": {
+    "instruction": "Perform a thorough technical and functional audit before changing the code.",
+
+    "inspect": [
+      "Project folder structure.",
+      "package.json and installed dependencies.",
+      "Main application component.",
+      "All note-related components.",
+      "Note creation and editing logic.",
+      "Delete functionality.",
+      "State management and data flow.",
+      "localStorage read and write operations.",
+      "Search implementation.",
+      "Sorting implementation.",
+      "Pinning implementation.",
+      "Smart metadata generation.",
+      "Search highlighting.",
+      "Light and dark theme implementation.",
+      "Markdown implementation if present.",
+      "Export implementation if present.",
+      "Responsive styling.",
+      "Browser console errors.",
+      "Build and TypeScript errors."
+    ],
+
+    "audit_method": [
+      "Trace each user action from the interface to its event handler.",
+      "Trace event handlers to the actual state update.",
+      "Trace state updates to persistence.",
+      "Verify the displayed interface reflects the latest data.",
+      "Inspect whether filtering, sorting, and pinning use consistent source data.",
+      "Look for conflicting state variables, stale closures, incorrect dependency arrays, and direct mutations.",
+      "Identify controls that appear interactive but have no working implementation."
+    ],
+
+    "required_output_of_audit": "Create an internal feature-by-feature audit and immediately continue to repair every discovered issue. Do not stop at producing an audit report."
+  },
+
+  "phase_2_brand_and_identity_update": {
+    "application_name": "LiltNote",
+    "tagline": "Capture thoughts. Find clarity.",
+
+    "update_brand_in": [
+      "Application header.",
+      "Welcome or dashboard heading.",
+      "Browser document title.",
+      "Application metadata.",
+      "Existing README branding.",
+      "Empty state text where appropriate."
+    ],
+
+    "branding_rules": [
+      "Use LiltNote consistently.",
+      "Replace visible Smart Notes Pro branding where appropriate.",
+      "Do not rename the GitHub repository without authorization.",
+      "Do not change storage identifiers if doing so could disconnect existing saved notes.",
+      "Do not alter unrelated file paths or imports just for branding."
+    ],
+
+    "brand_design": {
+      "icon_direction": "Minimal feather or beautifully folded note-inspired symbol.",
+      "visual_style": "Sophisticated, friendly, intelligent, modern, and professional.",
+      "accent_color": "Premium blue.",
+      "logo": "Create a simple, distinctive icon and wordmark using the existing icon system or CSS."
+    }
+  },
+
+  "phase_3_functionality_repair": {
+    "priority": "HIGHEST",
+    "instruction": "Every capability must have real working implementation. A visual button, static card, hardcoded result, or decorative interaction does not count as a completed feature.",
+
+    "note_creation": {
+      "required": true,
+      "repair_and_verify": [
+        "The Add Note action must open the actual editor.",
+        "Users must be able to enter a title and content.",
+        "Save must create a real note.",
+        "The note must appear immediately without refreshing.",
+        "Prevent completely empty or whitespace-only notes.",
+        "Trim unnecessary whitespace safely.",
+        "Generate a unique ID.",
+        "Set createdAt and updatedAt correctly.",
+        "Generate summary, tags, and mood.",
+        "Save the new note to localStorage."
+      ],
+      "success_condition": "A newly created note appears in the correct position, contains its generated metadata, and survives a page refresh."
+    },
+
+    "note_editing": {
+      "required": true,
+      "repair_and_verify": [
+        "The Edit action must open the correct note.",
+        "Populate the editor with existing note information.",
+        "Save changes to the correct note ID.",
+        "Update the interface immediately.",
+        "Preserve createdAt.",
+        "Preserve the original ID.",
+        "Update updatedAt when actual note content changes.",
+        "Preserve pinned status.",
+        "Regenerate summary, tags, and mood only when relevant text changes.",
+        "Cancel must discard unsaved changes."
+      ],
+      "success_condition": "Editing one note must never create a duplicate or modify another note."
+    },
+
+    "note_deletion": {
+      "required": true,
+      "repair_and_verify": [
+        "The Delete action must target the selected note.",
+        "Provide confirmation or a working undo action.",
+        "Remove the note from application state.",
+        "Remove the note from persisted storage.",
+        "Update statistics immediately.",
+        "Remove deleted notes from visible search results.",
+        "Prevent accidental deletion through event propagation from nested card controls."
+      ],
+      "success_condition": "The selected note disappears correctly and remains deleted after refresh."
+    },
+
+    "local_storage": {
+      "required": true,
+      "repair_and_verify": [
+        "Load notes from localStorage when the application initializes.",
+        "Save changes after creating a note.",
+        "Save changes after editing a note.",
+        "Save changes after deleting a note.",
+        "Save changes after pinning or unpinning.",
+        "Restore notes correctly after refresh.",
+        "Persist the selected theme.",
+        "Persist the selected sorting preference.",
+        "Handle missing data.",
+        "Handle malformed JSON.",
+        "Validate loaded note structures.",
+        "Handle storage access failures gracefully.",
+        "Avoid overwriting valid stored data with an empty initial state."
+      ],
+      "important_implementation_detail": "Use one reliable source of truth for notes. Initialize state from existing storage safely and persist subsequent state updates consistently. Avoid conflicting initialization and persistence effects.",
+
+      "success_condition": "All user-created and modified notes remain consistent after refresh, with no accidental data loss."
+    }
+  },
+
+  "phase_4_manually_implemented_advanced_features": {
+    "search": {
+      "required": true,
+      "implementation": "Manually implement and verify real-time case-insensitive search.",
+
+      "requirements": [
+        "Search while the user types.",
+        "Do not require a submit button.",
+        "Match title.",
+        "Match content.",
+        "Match summary.",
+        "Match tags.",
+        "Ignore letter case.",
+        "The queries note, NOTE, and Note must return equivalent results.",
+        "Show correct results immediately.",
+        "Clear search to restore all notes.",
+        "Display a useful empty-result state.",
+        "Never mutate or delete original saved notes."
+      ],
+
+      "technical_rules": [
+        "Use normalized lowercase strings for comparisons.",
+        "Treat the query as literal user input.",
+        "Avoid creating a separate duplicate source of notes state.",
+        "Derive filtered notes from the original notes collection.",
+        "Handle Unicode and special characters safely."
+      ]
+    },
+
+    "search_highlighting": {
+      "required": true,
+      "requirements": [
+        "Highlight matching text in note titles.",
+        "Highlight matching text in note content previews.",
+        "Highlight all visible matching occurrences.",
+        "Work regardless of letter case.",
+        "Preserve the original text.",
+        "Avoid layout overflow.",
+        "Update highlighting immediately when the search query changes.",
+        "Remove highlighting when the query is cleared."
+      ],
+      "security_rule": "Use safe React elements and properly escaped matching logic. Do not use dangerouslySetInnerHTML with untrusted note content."
+    },
+
+    "smart_metadata": {
+      "required": true,
+      "trigger": "Automatic generation when a new note is created.",
+
+      "summary": {
+        "requirements": [
+          "Generate a short and meaningful summary.",
+          "Use the first meaningful sentence or a deterministic concise summary.",
+          "Avoid returning the entire note as its summary.",
+          "Handle short notes correctly.",
+          "Handle punctuation and newlines correctly."
+        ]
+      },
+
+      "tags": {
+        "requirements": [
+          "Extract meaningful keywords from the title and content.",
+          "Remove common stop words.",
+          "Remove duplicate terms.",
+          "Normalize tag formatting.",
+          "Generate approximately 3 to 5 relevant tags when content supports it.",
+          "Do not generate random or unrelated tags.",
+          "Return fewer tags when the note is too short."
+        ]
+      },
+
+      "mood": {
+        "supported_labels": [
+          "Positive",
+          "Negative",
+          "Neutral",
+          "Urgent",
+          "Creative",
+          "Reflective",
+          "Productive"
+        ],
+        "requirements": [
+          "Implement consistent rule-based classification.",
+          "Prioritize clearly identifiable contextual keywords.",
+          "Use Neutral as a safe fallback.",
+          "Display a readable label and appropriate visual indicator."
+        ]
+      },
+
+      "implementation_rules": [
+        "Use reusable utility functions.",
+        "Do not require API keys.",
+        "Do not make unnecessary network requests.",
+        "Do not pretend rule-based logic is a live AI service.",
+        "Regenerate metadata when title or content changes.",
+        "Do not regenerate metadata when only the pin status changes."
+      ],
+
+      "success_condition": "Every new note receives valid, relevant metadata automatically, without a manual button or user-entered tags."
+    },
+
+    "sorting": {
+      "required": true,
+      "options": [
+        "Newest First",
+        "Oldest First"
+      ],
+
+      "requirements": [
+        "Use createdAt as the chronological creation timestamp.",
+        "Newest First displays the most recently created notes first.",
+        "Oldest First displays the earliest created notes first.",
+        "Editing a note must not incorrectly change its creation order.",
+        "Use a stable tie-breaking rule.",
+        "Update the list immediately after changing sort mode.",
+        "Persist the selected preference."
+      ]
+    },
+
+    "pinning": {
+      "required": true,
+      "requirements": [
+        "Provide a working pin action on every note card.",
+        "Allow unpinning.",
+        "Update the interface immediately.",
+        "Persist pin status.",
+        "Keep every pinned note above every unpinned note.",
+        "Respect newest-first or oldest-first sorting within each group.",
+        "Ensure search does not break pin priority."
+      ],
+      "exact_ordering_algorithm": [
+        "First separate pinned and unpinned notes.",
+        "Sort both groups using the selected chronological mode.",
+        "Combine the pinned group before the unpinned group.",
+        "Apply the same search filter to the resulting display data without modifying stored notes."
+      ],
+      "success_condition": "Pinned notes always remain above unpinned notes, regardless of the active search query or chronological sort mode."
+    },
+
+    "organization": {
+      "required": true,
+      "requirements": [
+        "Show total note count.",
+        "Show pinned note count.",
+        "Show generated tags on cards.",
+        "Make tag chips useful and interactive where practical.",
+        "Allow clicking a tag to filter matching notes.",
+        "Provide a way to clear tag filters.",
+        "Allow search and tag filters to work together.",
+        "Provide an easy way to reset active filters."
+      ]
+    }
+  },
+
+  "phase_5_light_and_dark_mode": {
+    "required": true,
+    "default_theme": "Light",
+
+    "light_mode": {
+      "background": "Soft neutral white or subtle blue-gray.",
+      "surface": "Clean white cards.",
+      "text": "Deep charcoal.",
+      "border": "Subtle neutral borders.",
+      "accent": "Premium blue.",
+      "style": "Bright, elegant, minimal, spacious, and professional."
+    },
+
+    "dark_mode": {
+      "background": "Deep slate or sophisticated dark neutral.",
+      "surface": "Layered dark cards.",
+      "text": "Comfortable high-contrast light text.",
+      "border": "Subtle dark borders.",
+      "accent": "Accessible premium blue.",
+      "style": "Carefully designed dark experience, not a simple color inversion."
+    },
+
+    "functional_requirements": [
+      "Theme toggle must work.",
+      "Theme must change throughout the complete application.",
+      "Cards, editor, inputs, dropdowns, buttons, toast notifications, tags, and highlights must support both modes.",
+      "Persist selected theme.",
+      "Restore selected theme after refresh.",
+      "Avoid flash of the wrong theme where possible.",
+      "Use consistent theme variables.",
+      "Verify readable contrast in both modes."
+    ]
+  },
+
+  "phase_6_optional_features": {
+    "markdown": {
+      "priority": "Optional but recommended",
+      "features": [
+        "Bold",
+        "Italic",
+        "Bullet lists",
+        "Line breaks"
+      ],
+      "requirements": [
+        "Ensure editor content remains editable.",
+        "Provide a readable preview.",
+        "Render safely.",
+        "Preserve Markdown source when saving.",
+        "Ensure search and highlighting continue to work.",
+        "Support both themes."
+      ]
+    },
+
+    "export": {
+      "priority": "Optional but strongly recommended",
+      "formats": [
+        "TXT",
+        "JSON"
+      ],
+      "requirements": [
+        "Export the entire notes collection.",
+        "Do not export only filtered search results.",
+        "Include title and content.",
+        "Include summary, tags, and mood.",
+        "Include creation and modification timestamps.",
+        "Include pinned status.",
+        "Generate valid JSON.",
+        "Generate clean, human-readable TXT.",
+        "Use meaningful filenames.",
+        "Trigger real browser downloads.",
+        "Handle empty collections."
+      ],
+      "success_condition": "Both files download successfully and contain all saved notes with correct information."
+    }
+  },
+
+  "phase_7_premium_ui_refinement": {
+    "instruction": "Improve the current interface without replacing working application structure or disrupting functionality.",
+
+    "design_direction": {
+      "reference": "Google Stitch Pro-inspired UI craftsmanship.",
+      "brand": "LiltNote",
+      "tagline": "Capture thoughts. Find clarity.",
+      "style": "Premium productivity SaaS with a refined editorial aesthetic.",
+      "primary_palette": "Premium blue with soft neutrals.",
+      "theme": "Fully functional light and dark modes."
+    },
+
+    "visual_improvements": [
+      "Refine header and dashboard hierarchy.",
+      "Improve card spacing and alignment.",
+      "Improve typography and readability.",
+      "Use consistent border radius and shadows.",
+      "Improve button hierarchy.",
+      "Improve search input styling.",
+      "Improve editor modal and form fields.",
+      "Improve tag and mood chips.",
+      "Add tasteful hover and focus feedback.",
+      "Improve empty states.",
+      "Improve loading-free interaction feedback.",
+      "Prevent visual clutter.",
+      "Use subtle animation without sacrificing responsiveness."
+    ],
+
+    "interaction_design": [
+      "Add note feedback.",
+      "Edit save and cancel feedback.",
+      "Delete confirmation or undo.",
+      "Pin and unpin feedback.",
+      "Search result transitions.",
+      "Theme transition.",
+      "Accessible keyboard focus.",
+      "Escape key support for dialogs."
+    ],
+
+    "responsive_requirements": [
+      "320px",
+      "360px",
+      "375px",
+      "390px",
+      "412px",
+      "425px",
+      "768px",
+      "1024px",
+      "1280px",
+      "1440px",
+      "1920px"
+    ],
+
+    "responsive_rules": [
+      "No horizontal overflow.",
+      "No clipped controls.",
+      "No overlapping note cards.",
+      "No inaccessible mobile controls.",
+      "Stack header and toolbar actions gracefully.",
+      "Use appropriate card grid columns.",
+      "Preserve readable typography.",
+      "Ensure editor remains usable on small screens."
+    ]
+  },
+
+  "phase_8_technical_repair": {
+    "instruction": "Fix the implementation, not just the symptoms.",
+
+    "check_and_fix": [
+      "Broken event handlers.",
+      "Missing onClick and onChange implementations.",
+      "Incorrect state updates.",
+      "Stale closures.",
+      "Incorrect React effect dependencies.",
+      "Direct state mutations.",
+      "Incorrect note IDs.",
+      "Duplicate note creation.",
+      "Incorrect update targeting.",
+      "Broken localStorage synchronization.",
+      "Incorrect search normalization.",
+      "Unescaped search highlighting expressions.",
+      "Incorrect sorting comparisons.",
+      "Incorrect pin ordering.",
+      "Metadata not being generated.",
+      "Metadata being unintentionally overwritten.",
+      "Theme styles not cascading.",
+      "Broken export functions.",
+      "Markdown rendering issues.",
+      "Unresponsive controls.",
+      "TypeScript errors.",
+      "Broken imports.",
+      "Runtime exceptions."
+    ],
+
+    "implementation_rules": [
+      "Maintain immutable state updates.",
+      "Use predictable state transitions.",
+      "Separate pure business logic from interface components.",
+      "Use correct TypeScript types.",
+      "Use existing project conventions.",
+      "Keep dependencies stable.",
+      "Avoid adding libraries unless needed.",
+      "Avoid hardcoded fake content.",
+      "Do not leave TODOs or incomplete handlers.",
+      "Ensure every visible action has a meaningful result."
+    ]
+  },
+
+  "phase_9_mandatory_testing": {
+    "instruction": "Test each workflow using the actual application after implementing fixes.",
+
+    "test_cases": [
+      {
+        "id": "CRUD-01",
+        "name": "Create note",
+        "steps": [
+          "Open Add Note.",
+          "Enter title and content.",
+          "Save.",
+          "Verify immediate appearance.",
+          "Verify metadata generation.",
+          "Refresh.",
+          "Verify persistence."
+        ],
+        "expected": "One correctly saved note appears with valid metadata."
+      },
+      {
+        "id": "CRUD-02",
+        "name": "Edit note",
+        "steps": [
+          "Edit an existing note.",
+          "Change its content.",
+          "Save.",
+          "Verify updatedAt.",
+          "Verify regenerated metadata.",
+          "Verify unchanged createdAt and ID."
+        ],
+        "expected": "The correct note updates without duplication or metadata loss."
+      },
+      {
+        "id": "CRUD-03",
+        "name": "Cancel editing",
+        "steps": [
+          "Open a note.",
+          "Change its content.",
+          "Cancel."
+        ],
+        "expected": "Unsaved changes are discarded."
+      },
+      {
+        "id": "CRUD-04",
+        "name": "Delete note",
+        "steps": [
+          "Delete a note.",
+          "Confirm deletion.",
+          "Refresh."
+        ],
+        "expected": "The note remains deleted."
+      },
+      {
+        "id": "SEARCH-01",
+        "name": "Case-insensitive search",
+        "steps": [
+          "Search for note.",
+          "Search for NOTE.",
+          "Search for Note."
+        ],
+        "expected": "All three searches produce equivalent results."
+      },
+      {
+        "id": "SEARCH-02",
+        "name": "Search all relevant fields",
+        "steps": [
+          "Search by title.",
+          "Search by content.",
+          "Search by summary.",
+          "Search by tag."
+        ],
+        "expected": "Every supported field returns the appropriate notes."
+      },
+      {
+        "id": "SEARCH-03",
+        "name": "Search highlighting",
+        "steps": [
+          "Search for a word inside a note.",
+          "Inspect title and preview."
+        ],
+        "expected": "All matching visible text is safely highlighted."
+      },
+      {
+        "id": "SORT-01",
+        "name": "Newest and oldest",
+        "steps": [
+          "Create three notes at different times.",
+          "Choose Newest First.",
+          "Choose Oldest First."
+        ],
+        "expected": "Chronological ordering changes correctly."
+      },
+      {
+        "id": "PIN-01",
+        "name": "Pin priority",
+        "steps": [
+          "Pin multiple notes.",
+          "Change sort mode.",
+          "Search for a pinned note.",
+          "Refresh."
+        ],
+        "expected": "Pinned notes consistently remain above unpinned notes."
+      },
+      {
+        "id": "THEME-01",
+        "name": "Light and dark themes",
+        "steps": [
+          "Switch to dark mode.",
+          "Inspect every major component.",
+          "Refresh.",
+          "Switch to light mode.",
+          "Refresh."
+        ],
+        "expected": "Both themes work correctly and persist."
+      },
+      {
+        "id": "STORAGE-01",
+        "name": "Persistence recovery",
+        "steps": [
+          "Create and edit multiple notes.",
+          "Pin some notes.",
+          "Refresh.",
+          "Inspect all restored data."
+        ],
+        "expected": "All saved notes and preferences are restored."
+      },
+      {
+        "id": "EXPORT-01",
+        "name": "TXT export",
+        "steps": [
+          "Export notes.",
+          "Open the downloaded TXT file."
+        ],
+        "expected": "All notes are included and readable."
+      },
+      {
+        "id": "EXPORT-02",
+        "name": "JSON export",
+        "steps": [
+          "Export notes.",
+          "Parse the downloaded JSON."
+        ],
+        "expected": "The file contains valid JSON and complete note records."
+      },
+      {
+        "id": "UI-01",
+        "name": "Responsive layout",
+        "steps": [
+          "Test mobile widths.",
+          "Test tablet widths.",
+          "Test desktop widths."
+        ],
+        "expected": "All layouts remain usable without overflow or overlapping elements."
+      }
+    ]
+  },
+
+  "phase_10_final_validation": {
+    "run_available_commands": [
+      "npm run build",
+      "npm run lint",
+      "npm run test"
+    ],
+
+    "execution_rule": "Inspect package.json first. Execute the available project validation scripts. Do not invent successful results for scripts that do not exist or tests that were not run.",
+
+    "verify": [
+      "No critical build errors.",
+      "No TypeScript errors.",
+      "No broken imports.",
+      "No critical browser console errors.",
+      "No fake or nonfunctional buttons.",
+      "No lost notes.",
+      "No duplicate note records.",
+      "No broken state synchronization.",
+      "No incorrect pin or sorting behavior.",
+      "No theme persistence failures.",
+      "No export failures.",
+      "No critical responsive layout problems."
+    ],
+
+    "failure_handling": [
+      "When a test fails, locate the actual cause.",
+      "Fix the relevant source code.",
+      "Rerun the failed test.",
+      "Do not mark the feature verified until it passes.",
+      "Clearly report any issue that cannot be verified in the available environment."
+    ]
+  },
+
+  "final_completion_requirements": {
+    "mandatory": [
+      "Existing project preserved.",
+      "LiltNote branding applied consistently.",
+      "Add works.",
+      "Edit works.",
+      "Delete works.",
+      "localStorage persistence works.",
+      "Search works in real time.",
+      "Search is case-insensitive.",
+      "Search highlighting works.",
+      "Summary generation works.",
+      "Tag generation works.",
+      "Mood detection works.",
+      "Newest sorting works.",
+      "Oldest sorting works.",
+      "Pinning works.",
+      "Pinned notes always stay on top.",
+      "Light mode works.",
+      "Dark mode works.",
+      "Theme preference persists.",
+      "Sorting preference persists.",
+      "No existing saved notes are lost.",
+      "Optional Markdown works if retained.",
+      "TXT and JSON export work if included.",
+      "Responsive behavior is verified.",
+      "All available validation checks are executed."
+    ],
+
+    "final_report": {
+      "format": "Concise implementation report",
+      "include": [
+        "Features repaired.",
+        "Root causes fixed.",
+        "Files modified.",
+        "Tests actually executed.",
+        "Tests that passed.",
+        "Any remaining limitations."
+      ],
+      "truthfulness": "Never claim that a feature is working or a test has passed without actual verification."
+    }
+  },
+
+  "final_instruction": "Now work directly on the EXISTING LiltNote project. First inspect the entire implementation, then identify and repair the actual reasons its capabilities are failing. Prioritize complete functional correctness over cosmetic changes. Preserve all valid existing notes and working code. Implement real CRUD, localStorage, search, case-insensitive matching, search highlighting, smart metadata generation, chronological sorting, pin priority, light and dark themes, and the optional enhancements if present. Verify each capability using the defined test flows, fix failures, run available build and test commands, and finish with a precise report. Do not create a new application, do not merely produce recommendations, and do not stop after changing the UI. The task is complete only when the existing application has been repaired, integrated, and verified."
+}

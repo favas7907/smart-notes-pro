@@ -1,0 +1,8 @@
+{
+  "name": "Smart Notes Pro",
+  "description": "LiltNote (Smart Notes Pro) — Capture thoughts and find clarity with server-side Google Gemini AI summaries, tags, and mood detection.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
